@@ -2,13 +2,13 @@
 
 **Languages / Idiomas:** **[English](README.md)** · [Português (Brasil)](README.pt-BR.md)
 
-**Units, Documents & Tasks Management System** — a frontend web app for tracking branches, yards, compliance documents, and related tasks.
+**Unit, Document and Task Management System**: a front-end web application for tracking branches, yards, compliance documents and related tasks.
 
-**FrotaSync** is a 100% frontend application built with **Next.js** and **TypeScript**. It centralizes management of **units** (branches and yards), **documents** with automatic validity status, and **tasks** linked to each unit. Business rules (authentication, inactive units, document expiry, task workflow) are simulated with **mock data** served through **TanStack Query**, aligned with the future API contract described in [`plan/versao_1.2.0/`](plan/versao_1.2.0/).
+**FrotaSync** is a **100% front-end** application built with **Next.js** and **TypeScript** that centralizes the management of **units** (branches and yards), **documents** with automatically calculated validity status, and **tasks** linked to each unit. Business rules (authentication, inactive units, document validity, task workflow) are simulated with **mock data** via **TanStack Query**, aligned with the future API contract in [`plan/versao_1.2.0/`](plan/versao_1.2.0/).
 
-The scenario is a fictional carrier (**FrotaSync**) with branches and yards. Example documents: Environmental License, ANTT Registration, Cargo Insurance. Example task: *“Renew Recife yard license.”*
+Scenario: a fictional carrier called **FrotaSync**. Sample documents: Environmental License, ANTT Registration, Cargo Insurance. Sample task: _"Renew the license for the Recife yard"_.
 
-> **Academic / portfolio project** — Motiron Technologies Residency squad.
+> **Academic / portfolio project**: Motiron Technologies Residency squad.
 
 ## Badges
 
@@ -23,15 +23,26 @@ The scenario is a fictional carrier (**FrotaSync**) with branches and yards. Exa
 ![Deploy](https://img.shields.io/badge/deploy-Vercel-black?logo=vercel)
 -->
 
+## Login credentials (https://frotasync.vercel.app/login)
+
+`email: marialuiza@logisticaexpress.com.br`
+
+<p></p>
+
+`password: #02Senha2000`
+
 ## Cover / demo
 
-| Dashboard indicators | Global document list | Unit detail |
-| :---: | :---: | :---: |
-| *Screenshot placeholder* | *Screenshot placeholder* | *Screenshot placeholder* |
+Dashboard indicators
+![Dashboard indicators](image.png)
+Global document list
+![Global document list](image-1.png)
+Unit details
+![Unit details](image-2.png)
 
-Add screenshots under `docs/images/` and link them here when the UI is available.
+Add screenshots to `docs/images/` and update the links once the interface is ready.
 
-**Document validity rule** (computed on read — never stored or edited manually):
+**Document validity rule** (calculated on read, never persisted or manually edited):
 
 ```ts
 // lib/status.ts — UTC, Math.floor
@@ -50,7 +61,7 @@ export function calcularStatusDocumento(
 }
 ```
 
-## Table of contents
+## Table of Contents
 
 - [Features](#features)
 - [Architecture](#architecture)
@@ -61,23 +72,22 @@ export function calcularStatusDocumento(
 
 ## Features
 
-- **Authentication** — Email/password login with Zod validation; protected routes redirect to `/login` when unauthenticated (RNF 004).
-- **Dashboard** — Cards for total units, documents, pending tasks, and **total open items** (expiring/expired documents + pending/in-progress tasks), with cache invalidation after changes (RF 002–003).
-- **Units** — List with search, filters, and pagination (TanStack Table); create/edit; unit detail with linked documents and tasks; inactive units block new documents/tasks (RF 004–007).
-- **Documents** — Global and per-unit lists; create on active units; automatic validity status: Valid / Due soon (≤15 days) / Expired (RF 008–011).
-- **Tasks** — Global and per-unit lists; create on active units; status workflow (Pending → In progress → Done) with confirmation modal when marking Done (RF 012–015).
-- **UX & quality** — Responsive layout, loading/error/empty states, shared UI components, Zod schemas as data contract (RNF 009–014).
-- **Optional (v1.1 backlog)** — Delete unit blocked when open items exist; change audit log; light/dark theme; simulated API layer (MSW/Route Handlers); automated tests; production deploy.
+- **Authentication**: Login with email and password validated by Zod; protected routes redirect to `/login` when there is no valid session (NFR 004).
+- **Dashboard**: Totals for units, documents, pending tasks and **total pending items** (documents expiring/expired + pending/in-progress tasks), with automatic updates via cache (FR 002–003).
+- **Units**: Listing with search, filters and pagination (TanStack Table); create and edit; detail view with documents and tasks; inactive units cannot receive new links (FR 004–007).
+- **Documents**: Global and per-unit lists; creation in active units; automatic status: Valid / Near expiry (≤15 days) / Expired (FR 008–011).
+- **Tasks**: Global and per-unit lists; creation in active units; status workflow (Pending → In progress → Completed) with confirmation on completion (FR 012–015).
+- **UX and quality**: Responsive layout, loading/error/empty states, reusable components, Zod schemas as the data contract (NFR 009–014).
+- **Optional (v1.1 backlog)**: Block unit deletion when there are pending items; change history; light/dark theme; simulated API layer (MSW/Route Handlers); automated tests; deployment.
 
+## Feature | Status
 
-## Funcionalidade | Status
-
-| Funcionalidade | Status |
-| --- | --- |
-| Login | Pronto |
-| Cadastro (unidades) | Pronto |
-| Documentos | Em andamento |
-| Tarefas | Pendente |
+| Feature      | Status |
+| ------------ | ------ |
+| Login        | Done   |
+| Units (CRUD) | Done   |
+| Documents    | Done   |
+| Tasks        | Done   |
 
 ## Architecture
 
@@ -85,23 +95,23 @@ export function calcularStatusDocumento(
 ┌─────────────────────────────────────────────────────────────┐
 │  Next.js (App Router) + React + Tailwind CSS                │
 ├─────────────────────────────────────────────────────────────┤
-│  Pages: Login · Dashboard · Units · Documents · Tasks     │
+│  Screens: Login · Dashboard · Units · Documents · Tasks     │
 ├─────────────────────────────────────────────────────────────┤
-│  TanStack Query (server state)  │  TanStack Table (lists)   │
-│  React Hook Form + Zod (forms & validation)                 │
+│  TanStack Query (server state) │ TanStack Table (lists)     │
+│  React Hook Form + Zod (forms and validation)               │
 ├─────────────────────────────────────────────────────────────┤
-│  Mock data layer (RNF 008) — swappable for REST API v1      │
+│  Mock layer (NFR 008), replaceable by a REST API v1         │
 └─────────────────────────────────────────────────────────────┘
 ```
 
-Future backend reference (not in current scope): **NestJS**, **PostgreSQL**, **JWT** — see [`Design_de_API_v1_1.md`](plan/versao_1.2.0/Design_de_API_v1_1.md) and [`Modelagem_de_Dados_v1_1.md`](plan/versao_1.2.0/Modelagem_de_Dados_v1_1.md).
+Future backend reference (out of current scope): **NestJS**, **PostgreSQL**, **JWT**. See [`Design_de_API_v1_1.md`](plan/versao_1.2.0/Design_de_API_v1_1.md) and [`Modelagem_de_Dados_v1_1.md`](plan/versao_1.2.0/Modelagem_de_Dados_v1_1.md).
 
 ## Installation and usage
 
 ### Prerequisites
 
-- **Node.js** 20 LTS or newer
-- **npm**, **pnpm**, or **yarn**
+- **Node.js** 20 LTS or higher
+- **npm**, **pnpm** or **yarn**
 
 ### Setup
 
@@ -113,41 +123,41 @@ cp frontend/.env.example frontend/.env.local
 npm run dev
 ```
 
-Before starting, generate a key with `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"` and use it as the value of `FROTASYNC_SESSION_SECRET` in `frontend/.env.local`. Do not share or commit this key.
+Before starting, generate a key with `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"` and use the result as the value of `FROTASYNC_SESSION_SECRET` in `frontend/.env.local`. Do not share or commit this key.
 
-Open [http://localhost:3000](http://localhost:3000). Use mock credentials defined in the project’s mock user layer (example from API design: `colaborador@frotasync.com.br`).
+Open [http://localhost:3000](http://localhost:3000). Use the mock credentials defined in the project's users layer (example from the API design: `colaborador@frotasync.com.br`).
 
-### Scripts (expected Next.js)
+### Scripts (standard Next.js setup)
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Development server |
-| `npm run build` | Production build |
-| `npm run start` | Run production build |
-| `npm run lint` | Lint (when configured) |
+| Command         | Description               |
+| --------------- | ------------------------- |
+| `npm run dev`   | Development server        |
+| `npm run build` | Production build          |
+| `npm run start` | Runs the production build |
+| `npm run lint`  | Lint (when configured)    |
 
 ## Technologies
 
-| Category | Stack |
-| --- | --- |
-| Language | JavaScript, TypeScript |
-| Framework | Next.js, React |
-| Styling | Tailwind CSS |
-| Forms & validation | React Hook Form, Zod |
-| Data & tables | TanStack Query, TanStack Table |
-| Persistence (current) | Mock data (no real database) |
-| Persistence (future ref.) | PostgreSQL, Flyway migrations |
-| API (future ref.) | NestJS, JWT, Swagger/OpenAPI |
-| IDE | Visual Studio Code |
+| Category              | Stack                          |
+| --------------------- | ------------------------------ |
+| Language              | JavaScript, TypeScript         |
+| Framework             | Next.js, React                 |
+| Styling               | Tailwind CSS                   |
+| Forms and validation  | React Hook Form, Zod           |
+| Data and tables       | TanStack Query, TanStack Table |
+| Persistence (current) | Mock data (no real database)   |
+| Persistence (future)  | PostgreSQL, Flyway migrations  |
+| API (future)          | NestJS, JWT, Swagger/OpenAPI   |
+| IDE                   | Visual Studio Code             |
 
 ## Project documentation
 
-| Document | Description |
-| --- | --- |
-| [`Analise_de_Requisitos_v1_1_FrotaSync.md`](plan/versao_1.2.0/Analise_de_Requisitos_v1_1_FrotaSync.md) | Functional & non-functional requirements (v1.1) |
-| [`Estorias_de_Usuario_e_Backlog_v1_1.md`](plan/versao_1.2.0/Estorias_de_Usuario_e_Backlog_v1_1.md) | User stories and MoSCoW backlog |
-| [`Design_de_API_v1_1.md`](plan/versao_1.2.0/Design_de_API_v1_1.md) | REST API contract (future integration) |
-| [`Modelagem_de_Dados_v1_1.md`](plan/versao_1.2.0/Modelagem_de_Dados_v1_1.md) | Data model (PostgreSQL reference) |
+| Document                                                                                               | Description                                       |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
+| [`Analise_de_Requisitos_v1_1_FrotaSync.md`](plan/versao_1.2.0/Analise_de_Requisitos_v1_1_FrotaSync.md) | Functional and non-functional requirements (v1.1) |
+| [`Estorias_de_Usuario_e_Backlog_v1_1.md`](plan/versao_1.2.0/Estorias_de_Usuario_e_Backlog_v1_1.md)     | User stories and MoSCoW backlog                   |
+| [`Design_de_API_v1_1.md`](plan/versao_1.2.0/Design_de_API_v1_1.md)                                     | REST contract (future integration)                |
+| [`Modelagem_de_Dados_v1_1.md`](plan/versao_1.2.0/Modelagem_de_Dados_v1_1.md)                           | Data model (PostgreSQL reference)                 |
 
 ## Contributors and license
 
@@ -155,4 +165,4 @@ Open [http://localhost:3000](http://localhost:3000). Use mock credentials define
 
 Valdir · Filipe · Gabrielly · Lucas Vinícius · Murilo · Niedson · Silas
 
-**License:** [MIT](LICENSE) — Copyright (c) 2026 valdir_luz
+**License:** [MIT](LICENSE). Copyright (c) 2026 valdir_luz

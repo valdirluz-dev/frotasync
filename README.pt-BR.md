@@ -6,7 +6,7 @@
 
 O **FrotaSync** é uma aplicação **100% frontend** em **Next.js** e **TypeScript** que centraliza a gestão de **unidades** (filiais e pátios), **documentos** com status de validade calculado automaticamente e **tarefas** vinculadas a cada unidade. Regras de negócio (autenticação, unidades inativas, validade documental, fluxo de tarefas) são simuladas com **dados mockados** via **TanStack Query**, alinhados ao contrato de API futuro em [`plan/versao_1.2.0/`](plan/versao_1.2.0/).
 
-Cenário: transportadora fictícia **FrotaSync**. Documentos exemplo: Licença Ambiental, Registro na ANTT, Seguro de Carga. Tarefa exemplo: *“Renovar licença do pátio de Recife”*.
+Cenário: transportadora fictícia **FrotaSync**. Documentos exemplo: Licença Ambiental, Registro na ANTT, Seguro de Carga. Tarefa exemplo: _“Renovar licença do pátio de Recife”_.
 
 > **Projeto acadêmico / portfólio** — squad da Residência Motiron Technologies.
 
@@ -23,11 +23,22 @@ Cenário: transportadora fictícia **FrotaSync**. Documentos exemplo: Licença A
 ![Deploy](https://img.shields.io/badge/deploy-Vercel-black?logo=vercel)
 -->
 
+## Credênciais de acesso (https://frotasync.vercel.app/login)
+
+`email: marialuiza@logisticaexpress.com.br`
+
+<p></p>
+
+`senha: #02Senha2000`
+
 ## Capa / demonstração
 
-| Indicadores do Dashboard | Lista global de documentos | Detalhe da unidade |
-| :---: | :---: | :---: |
-| *Espaço reservado para screenshot* | *Espaço reservado para screenshot* | *Espaço reservado para screenshot* |
+Indicadores do Dashboard
+![Indicadores do dashboard](image.png)
+Lista global de documentos
+![Lista Global de Documentos](image-1.png)
+Detalhe da unidade
+![Detalhe da unidade](image-2.png)
 
 Inclua capturas em `docs/images/` e atualize os links quando a interface estiver pronta.
 
@@ -69,15 +80,14 @@ export function calcularStatusDocumento(
 - **UX e qualidade** — Layout responsivo, estados de carregamento/erro/vazio, componentes reutilizáveis, schemas Zod como contrato de dados (RNF 009–014).
 - **Opcionais (backlog v1.1)** — Bloqueio de exclusão de unidade com pendências; histórico de alterações; tema claro/escuro; camada de API simulada (MSW/Route Handlers); testes automatizados; deploy.
 
-
 ## Funcionalidade | Status
 
-| Funcionalidade | Status |
-| --- | --- |
-| Login | Pronto |
+| Funcionalidade      | Status |
+| ------------------- | ------ |
+| Login               | Pronto |
 | Cadastro (unidades) | Pronto |
-| Documentos | Em andamento |
-| Tarefas | Pendente |
+| Documentos          | Pronto |
+| Tarefas             | Pronto |
 
 ## Arquitetura
 
@@ -119,35 +129,35 @@ Acesse [http://localhost:3000](http://localhost:3000). Use as credenciais mock d
 
 ### Scripts (padrão Next.js esperado)
 
-| Comando | Descrição |
-| --- | --- |
-| `npm run dev` | Servidor de desenvolvimento |
-| `npm run build` | Build de produção |
+| Comando         | Descrição                   |
+| --------------- | --------------------------- |
+| `npm run dev`   | Servidor de desenvolvimento |
+| `npm run build` | Build de produção           |
 | `npm run start` | Executa o build de produção |
-| `npm run lint` | Lint (quando configurado) |
+| `npm run lint`  | Lint (quando configurado)   |
 
 ## Tecnologias
 
-| Categoria | Stack |
-| --- | --- |
-| Linguagem | JavaScript, TypeScript |
-| Framework | Next.js, React |
-| Estilização | Tailwind CSS |
-| Formulários e validação | React Hook Form, Zod |
-| Dados e tabelas | TanStack Query, TanStack Table |
-| Persistência (atual) | Dados mockados (sem banco real) |
-| Persistência (ref. futura) | PostgreSQL, migrações Flyway |
-| API (ref. futura) | NestJS, JWT, Swagger/OpenAPI |
-| IDE | Visual Studio Code |
+| Categoria                  | Stack                           |
+| -------------------------- | ------------------------------- |
+| Linguagem                  | JavaScript, TypeScript          |
+| Framework                  | Next.js, React                  |
+| Estilização                | Tailwind CSS                    |
+| Formulários e validação    | React Hook Form, Zod            |
+| Dados e tabelas            | TanStack Query, TanStack Table  |
+| Persistência (atual)       | Dados mockados (sem banco real) |
+| Persistência (ref. futura) | PostgreSQL, migrações Flyway    |
+| API (ref. futura)          | NestJS, JWT, Swagger/OpenAPI    |
+| IDE                        | Visual Studio Code              |
 
 ## Documentação do projeto
 
-| Documento | Descrição |
-| --- | --- |
+| Documento                                                                                              | Descrição                                     |
+| ------------------------------------------------------------------------------------------------------ | --------------------------------------------- |
 | [`Analise_de_Requisitos_v1_1_FrotaSync.md`](plan/versao_1.2.0/Analise_de_Requisitos_v1_1_FrotaSync.md) | Requisitos funcionais e não funcionais (v1.1) |
-| [`Estorias_de_Usuario_e_Backlog_v1_1.md`](plan/versao_1.2.0/Estorias_de_Usuario_e_Backlog_v1_1.md) | Estórias de usuário e backlog MoSCoW |
-| [`Design_de_API_v1_1.md`](plan/versao_1.2.0/Design_de_API_v1_1.md) | Contrato REST (integração futura) |
-| [`Modelagem_de_Dados_v1_1.md`](plan/versao_1.2.0/Modelagem_de_Dados_v1_1.md) | Modelagem de dados (referência PostgreSQL) |
+| [`Estorias_de_Usuario_e_Backlog_v1_1.md`](plan/versao_1.2.0/Estorias_de_Usuario_e_Backlog_v1_1.md)     | Estórias de usuário e backlog MoSCoW          |
+| [`Design_de_API_v1_1.md`](plan/versao_1.2.0/Design_de_API_v1_1.md)                                     | Contrato REST (integração futura)             |
+| [`Modelagem_de_Dados_v1_1.md`](plan/versao_1.2.0/Modelagem_de_Dados_v1_1.md)                           | Modelagem de dados (referência PostgreSQL)    |
 
 ## Contribuidores e licença
 
