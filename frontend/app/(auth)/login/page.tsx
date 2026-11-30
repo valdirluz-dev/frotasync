@@ -29,6 +29,20 @@ export default function Login() {
   //Controle de visibilidade da senha (olhinho aberto/fechado)
   const [showPassword, setShowPassword] = useState(false);
 
+  // Preenche as credenciais da conta demonstrativa
+  const handleDemoLogin = () => {
+    setFormData((prev) => ({
+      ...prev,
+      email: "marialuiza@logisticaexpress.com.br",
+      senha: "#02Senha2000",
+      lembreMe: false,
+      website: "",
+    }));
+
+    setErrors({});
+    setIsBotDetected(false);
+  };
+
   //Armazena mensagens de erro individuais por campo
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
 
@@ -110,8 +124,7 @@ export default function Login() {
       {/*Caixa Principal do Formulário */}
       <form
         onSubmit={handleSubmit}
-        className="relative z-20 flex flex-col md:flex-row w-full max-w-[1100px] my-auto h-[90vh] shrink-0 overflow-y-auto md:overflow-hidden rounded-3xl bg-white shadow-2xl"
-      >
+        className="relative z-20 flex flex-col md:flex-row w-full max-w-[1100px] my-auto h-[90vh] shrink-0 overflow-y-auto md:overflow-hidden rounded-3xl bg-white shadow-2xl">
         {/* Lado Esquerdo: Campos de Entrada */}
         <div className="w-full md:w-1/2 p-8 md:px-12 md:py-20 bg-white flex flex-col justify-start space-y-8 order-2 md:order-1 overflow-y-auto">
           <h1 className="text-3xl md:text-4xl font-extrabold text-gray-950 tracking-wider text-center mb-6">
@@ -144,15 +157,17 @@ export default function Login() {
                 error={errors.senha}
               />
             </div>
-            
-           {/*Botão do olhinho */}
+
+            {/*Botão do olhinho */}
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
               className="absolute right-4 top-6 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none z-20 p-1 flex items-center justify-center"
-              tabIndex={-1}
-            >
-              <Icon name={showPassword ? "eye" : "eye-off"} className="w-5 h-5" />
+              tabIndex={-1}>
+              <Icon
+                name={showPassword ? "eye" : "eye-off"}
+                className="w-5 h-5"
+              />
             </button>
           </div>
 
@@ -168,14 +183,15 @@ export default function Login() {
                 className="sr-only peer"
               />
               <div className="w-9 h-5 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
-              <span className="ml-2 text-sm text-gray-700 font-medium">Lembre-me</span>
+              <span className="ml-2 text-sm text-gray-700 font-medium">
+                Lembre-me
+              </span>
             </label>
 
             {/*Aponta diretamente para o primeiro passo da recuperação */}
             <Link
               href="/recuperar-senha/passo1-email"
-              className="text-blue-600 hover:underline text-sm font-medium"
-            >
+              className="text-blue-600 hover:underline text-sm font-medium">
               Esqueceu a senha?
             </Link>
           </div>
@@ -186,32 +202,41 @@ export default function Login() {
               type="submit"
               variant="primary"
               disabled={isLoading}
-              className="!w-auto !py-3 !text-base md:w-2/3 uppercase tracking-wider"
-            >
+              className="!w-auto !py-3 !text-base md:w-2/3 uppercase tracking-wider">
               {isLoading ? "Entrando..." : "ENTRAR"}
             </Button>
 
+            {/* Acesso demonstrativo */}
+            <button
+              type="button"
+              onClick={handleDemoLogin}
+              disabled={isLoading}
+              className="mt-3 w-full md:w-2/3 rounded-lg border
+    border-blue-600 px-4 py-2.5 text-sm font-semibold
+    text-blue-600 transition-colors
+    hover:bg-blue-50 disabled:opacity-50">
+              Acessar com conta demonstrativa
+            </button>
+
             {/* Aviso Discreto de Transparência e Cookies  */}
             <p className="mt-4 text-center text-xs text-gray-500 leading-relaxed max-w-sm">
-              Ao entrar, você concorda com o uso de cookies essenciais para a segurança e autenticação do sistema.{" "}
+              Ao entrar, você concorda com o uso de cookies essenciais para a
+              segurança e autenticação do sistema.{" "}
               <button
                 type="button"
                 onClick={() => setIsCookieModalOpen(true)}
-                className="text-blue-600 underline font-medium hover:text-blue-800 focus:outline-none"
-              >
+                className="text-blue-600 underline font-medium hover:text-blue-800 focus:outline-none">
                 Saiba mais
               </button>
             </p>
           </div>
-          
 
           {/* Link para o Cadastro */}
           <p className="text-left text-base text-gray-600 pt-1">
             Ainda não tem uma conta?{" "}
             <Link
               href="/cadastro/Dados-Pessoais"
-              className="text-blue-600 font-semibold hover:underline"
-            >
+              className="text-blue-600 font-semibold hover:underline">
               Cadastre-se
             </Link>
           </p>
